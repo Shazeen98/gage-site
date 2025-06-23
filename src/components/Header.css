@@ -1,0 +1,52 @@
+/* Outer navbar: top/bottom padding = 5px */
+.header-nav {
+    background: #333333;
+    padding: 5px 0;  /* was 1rem 0 */
+}
+
+/* Inner “pill”: top/bottom padding = 5px, left/right = 10px */
+.header-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-radius: 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 5px 10px;  /* was 0.75rem 1.5rem */
+}
+
+/* Logo size */
+.header-logo {
+    font-size: 1rem; /* shrink if needed */
+}
+
+/* Nav links: reduce font-size & padding */
+.nav-item {
+    padding: 2px 6px;    /* was 0.5rem 1rem */
+    font-size: 9px;      /* was 10px */
+    font-weight: 700;
+}
+
+.nav-item:hover {
+    background: #444444;
+    border-radius: 999px;
+}
+
+
+/* CTA button: match slimmer height */
+.cta-btn {
+    display: inline-block;    /* shrink to content */
+    width: fit-content;       /* modern browsers */
+    padding: 2px 3px;     /* vertical 0.5rem, horizontal 1rem */
+    background: #000;
+    color: #fff;
+    border-radius: 999px;
+    font-weight: 500;         /* or whatever weight you prefer */
+    font-size: 10px;          /* adjust to taste */
+    transition: background 0.3s ease;
+}
+
+.cta-btn:hover {
+    background: #333;
+}
+
