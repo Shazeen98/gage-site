@@ -1,121 +1,112 @@
-// src/components/ServicesOverview.js
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import './ServiceOverview.css';
 
 const services = [
-    {
-        key: 'security',
-        label: 'GAGE SECURITY',
-        features: [
+    { key: 'security', label: 'GAGE SECURITY', features: [
             'Armed/Unarmed Guards',
             '24/7 Patrol & Monitoring',
-            'Surveillance & Intrusion Alerts',
-        ],
-        color: '#000'
-    },
-    {
-        key: 'fire',
-        label: 'GAGE FIRE SAFETY',
-        features: [
+            'Surveillance & Intrusion Alerts'
+        ], color: '#000', logo: '/images/gage_logoss.png' },
+    { key: 'fire', label: 'GAGE FIRE SAFETY', features: [
             'Fire Alarms',
             'Sprinkler Systems',
-            'Emergency Planning & Drills',
-        ],
-        color: '#c0392b'
-    },
-    {
-        key: 'training',
-        label: 'GAGE TRAINING',
-        features: [
+            'Emergency Planning & Drills'
+        ], color: '#C61026', logo: '/images/gagefire.png' },
+    { key: 'training', label: 'GAGE INSTITUTE', features: [
             'First Aid & CPR',
             'Fire Safety Training',
             'Custom Emergency Response'
-        ],
-        color: '#273c75'
-    }
+        ], color: '#2430CE', logo: '/images/gagetraining.png' }
 ];
+
+const parentVariants = {
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.1 } }
+};
+
+const childVariants = {
+    hidden: { opacity: 0, x: -50 },
+    visible: { opacity: 1, x: 0, transition: { duration: 1.8 } }
+};
 
 export default function ServicesOverview() {
     const [selected, setSelected] = useState('security');
-    const current = services.find(s => s.key === selected);
+    const current = services.find((s) => s.key === selected);
 
     return (
-        <section
-            className="services-overview container"
-            style={{ display: 'flex', gap: '2rem', margin: '4rem 0' }}
-        >
-            {/* Left column */}
-            <div className="services-overview__left" style={{ flex: 1 }}>
-                {/* Big card */}
-                <div
-                    className="service-card"
-                    style={{
-                        background: current.color,
-                        color: '#fff',
-                        borderRadius: '8px',
-                        padding: '2rem',
-                        position: 'relative',
-                        overflow: 'visible'
-                    }}
+        <section className="services-section">
+            <div className="services-divider" />
+
+            <div className="services-overview">
+                {/* Left column */}
+                <motion.div
+                    className="services-overview__left"
+                    variants={parentVariants}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ amount: 0.4 }}
                 >
-                    <h3 style={{ margin: 0, marginBottom: '1rem' }}>
-                        {current.label}
-                    </h3>
-                    <ul style={{ listStyle: 'disc inside', lineHeight: '1.6' }}>
-                        {current.features.map((f,i) => <li key={i}>{f}</li>)}
-                    </ul>
-                    <img
-                        src="/images/gage-logo-white.png"
-                        alt="GAGE"
-                        style={{
-                            position: 'absolute',
-                            top: '1rem',
-                            right: '1rem',
-                            maxHeight: '60px',
-                            opacity: 0.8
-                        }}
-                    />
-                </div>
-
-                {/* Tabs */}
-                <div className="service-tabs" style={{ marginTop: '1rem' }}>
-                    {services.map(s => (
-                        <button
-                            key={s.key}
-                            // both click *and hover* will select
-                            onClick={() => setSelected(s.key)}
-                            onMouseEnter={() => setSelected(s.key)}
-                            onFocus={() => setSelected(s.key)}
-                            style={{
-                                width: '100%',
-                                padding: '0.75rem',
-                                marginTop: '0.5rem',
-                                background: s.color,
-                                color: '#fff',
-                                border: 'none',
-                                borderRadius: '8px',
-                                opacity: s.key === selected ? 1 : 0.7,
-                                cursor: 'pointer'
-                            }}
+                    <motion.div variants={childVariants}>
+                        <div
+                            className="service-card"
+                            style={{ backgroundColor: current.color }}
                         >
-                            {s.label}
-                        </button>
-                    ))}
-                </div>
-            </div>
+                            <motion.h3 variants={childVariants}>
+                                {current.label}
+                            </motion.h3>
 
-            {/* Right column unchanged */}
-            <div
-                className="services-overview__right"
-                style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}
-            >
-                <h2>COMPLETE PROTECTION UNDER ONE ROOF</h2>
-                <p>
-                    Whether you’re safeguarding a hotel, equipping your team with first aid,
-                    or fire-proofing your property — GAGE is your all-in-one partner.
-                </p>
-                <a href="/contact-us" style={{ marginTop: '1rem', fontStyle: 'italic' }}>
-                    Explore Our Solutions →
-                </a>
+                            <ul>
+                                {current.features.map((feature, i) => (
+                                    <motion.li key={i} variants={childVariants}>
+                                        {feature}
+                                    </motion.li>
+                                ))}
+                            </ul>
+
+                            <motion.img
+                                variants={childVariants}
+                                src={current.logo}
+                                alt={current.label}
+                                className="service-logo"
+                            />
+                        </div>
+                    </motion.div>
+
+                    <div className="tabs-list">
+                        {services.map((s) => (
+                            <motion.button
+                                key={s.key}
+                                className={`tab-button ${s.key === selected ? 'selected' : ''}`}
+                                style={{ '--tab-bg': s.color }}
+                                variants={childVariants}
+                                onClick={() => setSelected(s.key)}
+                                onMouseEnter={() => setSelected(s.key)}
+                                onFocus={() => setSelected(s.key)}
+                            >
+                                {s.label}
+                            </motion.button>
+                        ))}
+                    </div>
+                </motion.div>
+
+                {/* Right column */}
+                <motion.div
+                    className="services-overview__right services-text"
+                    initial={{ opacity: 0, x: 40 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.7, delay: 0.4 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                >
+                    <h2>COMPLETE PROTECTION UNDER ONE ROOF</h2>
+                    <p>
+                        Whether you’re safeguarding a hotel, equipping your team with first aid,
+                        or fire-proofing your property — GAGE is your all-in-one partner.
+                    </p>
+                    <a href="/contact-us" className="explore-link">
+                        Explore Our Solutions →
+                    </a>
+                </motion.div>
             </div>
         </section>
     );
